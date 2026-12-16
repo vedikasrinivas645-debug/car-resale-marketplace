@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Cars - Car Resale Marketplace</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="sell-car.html">Sell Cars</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="hero">
+
+        <h1>Find Your Perfect Car</h1>
+
+        <p>Explore our collection of pre-owned cars.</p>
+
+    </section>
+
+
+    <!-- ADVANCED CAR SEARCH -->
+
+    <section class="advanced-search">
+
+        <h2>Find Your Dream Car</h2>
+
+        <div class="filter-container">
+
+            <input
+                type="text"
+                id="carSearch"
+                placeholder="Search car name..."
+            >
+
+            <select id="brandFilter">
+
+                <option value="">All Brands</option>
+                <option value="BMW">BMW</option>
+                <option value="Ford">Ford</option>
+                <option value="Chevrolet">Chevrolet</option>
+                <option value="Audi">Audi</option>
+                <option value="Hyundai">Hyundai</option>
+
+            </select>
+
+            <select id="priceFilter">
+
+                <option value="">All Prices</option>
+                <option value="under10">Below ₹10 Lakh</option>
+                <option value="10to20">₹10 - ₹20 Lakh</option>
+                <option value="20to50">₹20 - ₹50 Lakh</option>
+                <option value="above50">Above ₹50 Lakh</option>
+
+            </select>
+
+            <select id="yearFilter">
+
+                <option value="">All Years</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+
+            </select>
+
+            <button type="button" onclick="filterCars()">
+                Search Cars
+            </button>
+
+            <button type="button" onclick="resetCarFilters()">
+                Reset
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- AVAILABLE CARS -->
+
+    <section class="cars">
+
+        <h2>Available Cars</h2>
+
+        <div class="car-container" id="carContainer">
+
+
+            <!-- BMW -->
+
+            <div class="car-card"
+                 data-brand="BMW"
+                 data-price="1500000"
+                 data-year="2023">
+
+                <img src="../images/bmw.jpg" alt="BMW 3 Series">
+
+                <h3>BMW 3 Series</h3>
+
+                <p>Brand: BMW</p>
+
+                <p>Year: 2023</p>
+
+                <p>Mileage: 15,000 km</p>
+
+                <h3 class="price">₹15,00,000</h3>
+
+                <a href="car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- FORD -->
+
+            <div class="car-card"
+                 data-brand="Ford"
+                 data-price="2500000"
+                 data-year="2022">
+
+                <img src="../images/ford.jpg" alt="Ford Mustang">
+
+                <h3>Ford Mustang</h3>
+
+                <p>Brand: Ford</p>
+
+                <p>Year: 2022</p>
+
+                <p>Mileage: 12,000 km</p>
+
+                <h3 class="price">₹25,00,000</h3>
+
+                <a href="car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- CHEVROLET -->
+
+            <div class="car-card"
+                 data-brand="Chevrolet"
+                 data-price="3500000"
+                 data-year="2024">
+
+                <img src="../images/chevrolet.jpg" alt="Chevrolet Camaro">
+
+                <h3>Chevrolet Camaro</h3>
+
+                <p>Brand: Chevrolet</p>
+
+                <p>Year: 2024</p>
+
+                <p>Mileage: 8,000 km</p>
+
+                <h3 class="price">₹35,00,000</h3>
+
+                <a href="car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Car Resale Marketplace Management System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../script.js"></script>
+
+</body>
+</html>

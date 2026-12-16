@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sell Your Car - Car Resale Marketplace</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="sell-car.html">Sell Cars</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- SELL CAR SECTION -->
+    <section class="sell-section">
+
+        <div class="sell-box">
+
+            <h2>Sell Your Car</h2>
+
+            <p>Enter your car details to create a listing.</p>
+
+            <form id="sellCarForm"
+                  onsubmit="sellCar(event)"
+                  enctype="multipart/form-data">
+
+                <!-- CAR BRAND -->
+                <label for="brand">Car Brand</label>
+                <input
+                    type="text"
+                    id="brand"
+                    name="brand"
+                    placeholder="Example: BMW"
+                    maxlength="50"
+                    required
+                >
+
+                <!-- CAR MODEL -->
+                <label for="model">Car Model</label>
+                <input
+                    type="text"
+                    id="model"
+                    name="model"
+                    placeholder="Example: BMW 3 Series"
+                    maxlength="60"
+                    required
+                >
+
+                <!-- MANUFACTURING YEAR -->
+                <label for="year">Manufacturing Year</label>
+                <input
+                    type="number"
+                    id="year"
+                    name="year"
+                    min="1900"
+                    max="2026"
+                    placeholder="Example: 2022"
+                    required
+                >
+
+                <!-- FUEL TYPE -->
+                <label for="fuel">Fuel Type</label>
+                <select id="fuel" name="fuel" required>
+
+                    <option value="">Select Fuel Type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="CNG">CNG</option>
+
+                </select>
+
+                <!-- MILEAGE -->
+                <label for="mileage">Mileage (KM)</label>
+                <input
+                    type="number"
+                    id="mileage"
+                    name="mileage"
+                    min="0"
+                    placeholder="Example: 20000"
+                    required
+                >
+
+                <!-- CAR COLOUR -->
+                <label for="colour">Car Colour</label>
+                <input
+                    type="text"
+                    id="colour"
+                    name="colour"
+                    placeholder="Example: Black"
+                    maxlength="30"
+                    required
+                >
+
+                <!-- EXPECTED PRICE -->
+                <label for="price">Expected Price (₹)</label>
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    min="1"
+                    step="1"
+                    placeholder="Example: 1500000"
+                    required
+                >
+
+                <!-- LOCATION -->
+                <label for="location">Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Enter your city"
+                    maxlength="100"
+                    required
+                >
+
+                <!-- DESCRIPTION -->
+                <label for="description">Car Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="Describe your car, condition, features, etc."
+                    required
+                ></textarea>
+
+                <!-- CAR IMAGE -->
+                <label for="carImage">Upload Car Image</label>
+                <input
+                    type="file"
+                    id="carImage"
+                    name="carImage"
+                    accept="image/jpeg, image/png, image/webp"
+                    required
+                >
+
+                <p class="form-note">
+                    Accepted formats: JPG, PNG and WEBP.
+                </p>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit">
+                    Submit Listing
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Car Resale Marketplace Management System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../script.js"></script>
+
+</body>
+
+</html>

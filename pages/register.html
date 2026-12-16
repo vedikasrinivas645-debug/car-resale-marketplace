@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Car Resale Marketplace</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- Registration Section -->
+    <section class="register-section">
+
+        <div class="register-box">
+
+            <h2>Create Your Account</h2>
+
+            <p>Register to buy and sell pre-owned cars.</p>
+
+            <form onsubmit="registerUser(event)">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label for="dob">Date of Birth</label>
+
+                <input
+                    type="date"
+                    id="dob"
+                    required>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter your city"
+                    required>
+
+                <input
+                    type="password"
+                    id="regPassword"
+                    placeholder="Create password"
+                    minlength="6"
+                    required>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm password"
+                    required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="login.html">Login Here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Car Resale Marketplace. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="../script.js"></script>
+
+</body>
+</html>

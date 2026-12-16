@@ -1,0 +1,1082 @@
+
+/* =====================================
+   1. GLOBAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #142b3d;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-size: 15px;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    background-color: #142b3d;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.navbar h2 {
+    font-size: 25px;
+}
+
+.navbar span {
+    color: #16a6a0;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: white;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #16a6a0;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+
+/* =====================================
+   3. BUTTON STYLING
+===================================== */
+
+button,
+.login-btn,
+.details-btn,
+.sell-btn {
+    background-color: #159b96;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+    transition: 0.3s;
+    text-align: center;
+}
+
+button:hover,
+.login-btn:hover,
+.details-btn:hover,
+.sell-btn:hover {
+    background-color: #107c78;
+    color: white;
+}
+
+
+/* =====================================
+   4. HERO SECTION
+===================================== */
+
+.hero {
+    background-color: #203e52;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box input {
+    width: 300px;
+    max-width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+}
+
+
+/* =====================================
+   5. CAR LISTINGS
+===================================== */
+
+.cars {
+    padding: 50px 5%;
+}
+
+.cars h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #142b3d;
+}
+
+.car-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.car-card {
+    background-color: white;
+    width: 300px;
+    max-width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+}
+
+.car-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.car-card h3 {
+    margin: 12px 0;
+}
+
+.car-card p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.price {
+    color: #159b96;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.car-card .details-btn,
+.car-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+/* =====================================
+   6. SELL CAR SECTION - HOME PAGE
+===================================== */
+
+.sell {
+    background-color: #e8f5f4;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.sell h2 {
+    margin-bottom: 15px;
+}
+
+.sell p {
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   7. SELL CAR PAGE FORM
+===================================== */
+
+.sell-section {
+    padding: 50px 20px;
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sell-box {
+    background-color: white;
+    width: 550px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.sell-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.sell-box p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.sell-box label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.sell-box input,
+.sell-box select,
+.sell-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.sell-box input:focus,
+.sell-box select:focus,
+.sell-box textarea:focus {
+    border-color: #159b96;
+}
+
+.sell-box textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.sell-box button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   8. REVIEWS SECTION
+===================================== */
+
+.reviews {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.reviews h2 {
+    margin-bottom: 30px;
+}
+
+.review-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.review-card {
+    background-color: white;
+    width: 280px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-card h3 {
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    margin: 10px 0;
+}
+
+.review-card p:first-of-type {
+    color: #e5a52a;
+}
+
+
+/* =====================================
+   9. LOGIN PAGE
+===================================== */
+
+.login-section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f4f5;
+    padding: 30px 15px;
+}
+
+.login-box {
+    background: white;
+    width: 380px;
+    max-width: 100%;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #ccc;
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #172b3a;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    margin-bottom: 20px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #159b96;
+}
+
+.login-box button {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.login-box a {
+    color: #11958f;
+}
+
+
+/* =====================================
+   10. REGISTER PAGE
+===================================== */
+
+.register-section {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f4f5;
+    padding: 40px 15px;
+}
+
+.register-box {
+    background: white;
+    width: 420px;
+    max-width: 100%;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #ccc;
+    text-align: center;
+}
+
+.register-box h2 {
+    color: #172b3a;
+    margin-bottom: 12px;
+}
+
+.register-box p {
+    margin-bottom: 20px;
+}
+
+.register-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.register-box input:focus {
+    outline: none;
+    border-color: #159b96;
+}
+
+.register-box label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    color: #172b3a;
+}
+
+.register-box button {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.register-box a {
+    color: #11958f;
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+footer {
+    background-color: #142b3d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* =====================================
+   12. CAR DETAILS PAGE
+===================================== */
+
+.car-details-section {
+    padding: 50px 5%;
+}
+
+.car-details-section > h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.car-details-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    max-width: 1100px;
+    margin: auto;
+}
+
+.car-details-image,
+.car-details-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.car-details-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.car-details-info h2 {
+    margin-bottom: 15px;
+}
+
+.car-details-info .price {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.car-details-info p {
+    margin: 15px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.car-details-info hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+.car-details-info .details-btn {
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   13. TRANSACTIONS PAGE
+===================================== */
+
+.transaction-section {
+    padding: 50px 20px;
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center;
+}
+
+.transaction-box {
+    background-color: white;
+    width: 600px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.transaction-box > p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.transaction-box h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #142b3d;
+}
+
+.transaction-box label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.transaction-box input,
+.transaction-box select,
+.transaction-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.transaction-box textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.order-summary {
+    background-color: #e8f5f4;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.order-summary p {
+    margin: 10px 0;
+}
+
+.order-summary h3 {
+    color: #159b96;
+}
+
+.transaction-box button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+}
+
+
+/* =====================================
+   14. REVIEW FORM PAGE
+===================================== */
+
+.review-form-section {
+    padding: 50px 20px;
+    background-color: #e8f5f4;
+    display: flex;
+    justify-content: center;
+}
+
+.review-form-box {
+    background-color: white;
+    width: 500px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.review-form-box p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.review-form-box label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.review-form-box input,
+.review-form-box select,
+.review-form-box textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.review-form-box textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.review-form-box button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+}
+
+
+/* =====================================
+   15. ABOUT US PAGE
+===================================== */
+
+.about-hero {
+    background-color: #203e52;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.about-hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.about-section {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.about-section h2,
+.entity-section h2,
+.relationship-section h2,
+.about-features h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #142b3d;
+}
+
+.about-section p {
+    max-width: 900px;
+    margin: 12px auto;
+    color: #555;
+    line-height: 1.8;
+}
+
+
+/* DATABASE ENTITIES */
+
+.entity-section {
+    padding: 45px 5%;
+    background-color: #e8f5f4;
+}
+
+.entity-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.entity-card {
+    background-color: white;
+    width: 280px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.entity-card h3 {
+    color: #159b96;
+    margin-bottom: 12px;
+}
+
+.entity-card p {
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.entity-card ul {
+    padding-left: 20px;
+}
+
+.entity-card li {
+    margin: 7px 0;
+    color: #444;
+}
+
+
+/* RELATIONSHIPS */
+
+.relationship-section {
+    padding: 45px 5%;
+}
+
+.relationship-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.relationship-card {
+    background-color: white;
+    width: 300px;
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 5px solid #159b96;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.relationship-card h3 {
+    margin-bottom: 10px;
+    color: #142b3d;
+}
+
+.relationship-card p {
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.relationship-card span {
+    color: #159b96;
+    font-weight: bold;
+}
+
+
+/* KEY FEATURES */
+
+.about-features {
+    background-color: #e8f5f4;
+    padding: 45px 5%;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.feature-card h3 {
+    color: #159b96;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #555;
+}
+
+
+/* =====================================
+   16. CONTACT US PAGE
+===================================== */
+
+.contact-hero {
+    background-color: #203e52;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.contact-hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.contact-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 50px 5%;
+    flex-wrap: wrap;
+}
+
+.contact-info,
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    width: 450px;
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.contact-info h2,
+.contact-form h2 {
+    margin-bottom: 20px;
+    color: #142b3d;
+}
+
+.contact-info > p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin-top: 20px;
+}
+
+.contact-item h3 {
+    color: #159b96;
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #555;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   17. ADVANCED CAR SEARCH FILTERS
+===================================== */
+
+.advanced-search {
+    padding: 40px 5%;
+    text-align: center;
+    background-color: #e8f5f4;
+}
+
+.advanced-search h2 {
+    margin-bottom: 25px;
+    color: #142b3d;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-container input,
+.filter-container select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    min-width: 160px;
+    max-width: 100%;
+}
+
+.filter-container input:focus,
+.filter-container select:focus {
+    outline: none;
+    border-color: #159b96;
+}
+
+
+/* =====================================
+   18. RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .nav-buttons {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-box input {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .car-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .car-details-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .car-details-image,
+    .car-details-info {
+        width: 100%;
+    }
+
+    .car-details-image img {
+        height: 250px;
+    }
+
+    .about-hero h1,
+    .contact-hero h1 {
+        font-size: 28px;
+    }
+
+    .entity-card,
+    .relationship-card,
+    .feature-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .about-section {
+        padding: 35px 20px;
+    }
+
+    .contact-section {
+        padding: 30px 15px;
+        gap: 25px;
+    }
+
+    .filter-container {
+        flex-direction: column;
+    }
+
+    .filter-container input,
+    .filter-container select,
+    .filter-container button {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+
+/* =====================================
+   19. SMALL MOBILE SCREENS
+===================================== */
+
+@media screen and (max-width: 480px) {
+
+    .navbar h2 {
+        font-size: 21px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 55px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .login-box,
+    .register-box {
+        padding: 25px 20px;
+    }
+
+    .sell-box,
+    .review-form-box,
+    .transaction-box {
+        padding: 22px 18px;
+    }
+
+    .car-details-section {
+        padding: 30px 15px;
+    }
+}

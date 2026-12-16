@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Resale Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/buy-cars.html">Buy Cars</a></li>
+            <li><a href="pages/sell-car.html">Sell Cars</a></li>
+            <li><a href="pages/reviews.html">Reviews</a></li>
+            <li><a href="pages/about-us.html">About Us</a></li>
+            <li><a href="pages/contact-us.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="pages/login.html" class="login-btn">Login</a>
+            <a href="pages/register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <h1>Find Your Perfect Car</h1>
+
+        <p>Buy and sell pre-owned cars at the best prices.</p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by car name">
+
+            <button onclick="searchCars()">Search</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- AVAILABLE CARS -->
+
+    <section class="cars" id="cars">
+
+        <h2>Featured Cars</h2>
+
+        <div class="car-container">
+
+            <!-- CAR 1 -->
+
+            <div class="car-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600"
+                    alt="Chevrolet Camaro">
+
+                <h3>Chevrolet Camaro</h3>
+                <p>Year: 2022</p>
+                <p>Fuel: Petrol</p>
+                <p>Mileage: 20,000 km</p>
+
+                <h3 class="price">₹35,00,000</h3>
+
+                <a href="pages/car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- CAR 2 -->
+
+            <div class="car-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=600"
+                    alt="BMW 3 Series">
+
+                <h3>BMW 3 Series</h3>
+                <p>Year: 2021</p>
+                <p>Fuel: Diesel</p>
+                <p>Mileage: 25,000 km</p>
+
+                <h3 class="price">₹45,00,000</h3>
+
+                <a href="pages/car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+
+            <!-- CAR 3 -->
+
+            <div class="car-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600"
+                    alt="Ford Mustang">
+
+                <h3>Ford Mustang</h3>
+                <p>Year: 2023</p>
+                <p>Fuel: Petrol</p>
+                <p>Mileage: 15,000 km</p>
+
+                <h3 class="price">₹55,00,000</h3>
+
+                <a href="pages/car-details.html" class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        <a href="pages/buy-cars.html" class="details-btn">
+            View All Cars
+        </a>
+
+    </section>
+
+
+    <!-- SELL YOUR CAR -->
+
+    <section class="sell" id="sell">
+
+        <h2>Want to Sell Your Car?</h2>
+
+        <p>
+            List your car on our marketplace and connect with buyers.
+        </p>
+
+        <a href="pages/sell-car.html" class="sell-btn">
+            Sell Your Car
+        </a>
+
+    </section>
+
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <section class="reviews" id="reviews">
+
+        <h2>Customer Reviews</h2>
+
+        <div class="review-container">
+
+            <div class="review-card">
+                <h3>Rahul</h3>
+                <p>★★★★★</p>
+                <p>Great experience! I found my dream car easily.</p>
+            </div>
+
+            <div class="review-card">
+                <h3>Priya</h3>
+                <p>★★★★☆</p>
+                <p>Good platform for buying pre-owned cars.</p>
+            </div>
+
+            <div class="review-card">
+                <h3>Arjun</h3>
+                <p>★★★★★</p>
+                <p>Easy to use and excellent car listings.</p>
+            </div>
+
+        </div>
+
+        <a href="pages/reviews.html" class="details-btn">
+            View All Reviews
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Car Resale Marketplace.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Details - Car Market</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="sell-car.html">Sell Cars</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CAR DETAILS SECTION -->
+
+    <section class="car-details-section">
+
+        <h2>Car Information</h2>
+
+        <div class="car-details-container">
+
+            <!-- CAR IMAGE -->
+
+            <div class="car-details-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
+                    alt="Chevrolet Camaro">
+
+            </div>
+
+
+            <!-- CAR INFORMATION -->
+
+            <div class="car-details-info">
+
+                <h2>Chevrolet Camaro</h2>
+
+                <h3 class="price">₹35,00,000</h3>
+
+                <hr>
+
+                <p><strong>Brand:</strong> Chevrolet</p>
+
+                <p><strong>Model:</strong> Camaro</p>
+
+                <p><strong>Manufacturing Year:</strong> <span id="carYear">2022</span></p>
+
+                <p><strong>Car Age:</strong> <span id="carAge"></span></p>
+
+                <p><strong>Fuel Type:</strong> Petrol</p>
+
+                <p><strong>Mileage:</strong> 20,000 km</p>
+
+                <p><strong>Colour:</strong> Red</p>
+
+                <p><strong>Transmission:</strong> Automatic</p>
+
+                <p><strong>Location:</strong> Bengaluru</p>
+
+                <p><strong>Seller:</strong> Rahul</p>
+
+                <p><strong>Number of Views:</strong> <span id="carViews">125</span></p>
+
+                <p><strong>Listing Date:</strong> 10 December 2026</p>
+
+                <p><strong>Listing Status:</strong> Available</p>
+
+                <hr>
+
+                <!-- CAR DESCRIPTION -->
+
+                <h3>Car Description</h3>
+
+                <p>
+                    This Chevrolet Camaro is in good condition.
+                    It has been well maintained and offers excellent
+                    performance and comfortable driving.
+                </p>
+
+                <br>
+
+                <a href="transactions.html" class="details-btn">
+                    Buy This Car
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Car Resale Marketplace. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Calculate Car Age
+
+        const manufacturingYear =
+            Number(document.getElementById("carYear").textContent);
+
+        const currentYear = new Date().getFullYear();
+
+        const carAge = currentYear - manufacturingYear;
+
+        document.getElementById("carAge").textContent =
+            carAge + (carAge === 1 ? " year" : " years");
+
+
+        // Frontend Demo View Counter
+
+        const viewsElement = document.getElementById("carViews");
+
+        let views = Number(viewsElement.textContent);
+
+        views++;
+
+        viewsElement.textContent = views;
+
+    </script>
+
+</body>
+
+</html>

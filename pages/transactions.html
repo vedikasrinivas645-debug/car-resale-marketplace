@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transactions - Car Resale Marketplace</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="sell-car.html">Sell Cars</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- TRANSACTION SECTION -->
+
+    <section class="transaction-section">
+
+        <div class="transaction-box">
+
+            <h2>Complete Your Purchase</h2>
+
+            <p>Enter your details to continue with your car purchase.</p>
+
+
+            <form id="transactionForm"
+                  onsubmit="completeTransaction(event)">
+
+                <!-- BUYER INFORMATION -->
+
+                <h3>Buyer Information</h3>
+
+                <label for="buyerName">Full Name</label>
+
+                <input
+                    type="text"
+                    id="buyerName"
+                    name="buyerName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+
+                <label for="buyerEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="buyerEmail"
+                    name="buyerEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+
+                <label for="buyerPhone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="buyerPhone"
+                    name="buyerPhone"
+                    placeholder="Enter 10 digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+
+                <label for="buyerAddress">Address</label>
+
+                <textarea
+                    id="buyerAddress"
+                    name="buyerAddress"
+                    rows="4"
+                    placeholder="Enter your address"
+                    autocomplete="street-address"
+                    required
+                ></textarea>
+
+
+                <!-- CAR PURCHASE DETAILS -->
+
+                <h3>Car Purchase Details</h3>
+
+                <label for="transactionCar">Car Name</label>
+
+                <input
+                    type="text"
+                    id="transactionCar"
+                    name="transactionCar"
+                    value="Chevrolet Camaro"
+                    required
+                >
+
+
+                <label for="carPrice">Car Price (₹)</label>
+
+                <input
+                    type="number"
+                    id="carPrice"
+                    name="carPrice"
+                    value="3500000"
+                    min="1"
+                    step="1"
+                    required
+                >
+
+
+                <label for="paymentMethod">Payment Method</label>
+
+                <select
+                    id="paymentMethod"
+                    name="paymentMethod"
+                    required
+                >
+
+                    <option value="">Select Payment Method</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+
+                </select>
+
+
+                <!-- ORDER SUMMARY -->
+
+                <h3>Order Summary</h3>
+
+                <div class="order-summary">
+
+                    <p>
+                        Car Price:
+                        <span id="summaryPrice">₹35,00,000</span>
+                    </p>
+
+                    <p>
+                        Estimated Tax (5%):
+                        <span id="summaryTax">₹1,75,000</span>
+                    </p>
+
+                    <hr>
+
+                    <h3>
+                        Total Amount:
+                        <span id="summaryTotal">₹36,75,000</span>
+                    </h3>
+
+                </div>
+
+
+                <!-- TRANSACTION INFORMATION -->
+
+                <h3>Transaction Information</h3>
+
+                <p>
+                    <strong>Invoice Number:</strong>
+                    Generated after confirmation
+                </p>
+
+                <p>
+                    <strong>Transaction Date:</strong>
+                    <span id="transactionDate">Generated after confirmation</span>
+                </p>
+
+
+                <!-- CONFIRM BUTTON -->
+
+                <button type="submit">
+                    Confirm Purchase
+                </button>
+
+            </form>
+
+
+            <!-- TRANSACTION CONFIRMATION -->
+
+            <div id="transactionResult" style="display:none;">
+
+                <hr>
+
+                <h2>Transaction Confirmation</h2>
+
+                <p><strong>Invoice Number:</strong>
+                    <span id="invoiceNumber"></span>
+                </p>
+
+                <p><strong>Transaction Date:</strong>
+                    <span id="confirmedDate"></span>
+                </p>
+
+                <p><strong>Buyer Name:</strong>
+                    <span id="confirmedBuyer"></span>
+                </p>
+
+                <p><strong>Car Name:</strong>
+                    <span id="confirmedCar"></span>
+                </p>
+
+                <p><strong>Payment Method:</strong>
+                    <span id="confirmedPayment"></span>
+                </p>
+
+                <p><strong>Transaction Amount:</strong>
+                    <span id="confirmedAmount"></span>
+                </p>
+
+                <h3>Purchase submitted successfully!</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Car Resale Marketplace Management System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="../script.js"></script>
+
+</body>
+</html>

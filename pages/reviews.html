@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Reviews - Car Market</title>
+
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>CAR<span>MARKET</span></h2>
+
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="buy-cars.html">Buy Cars</a></li>
+            <li><a href="sell-car.html">Sell Cars</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="login-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <section class="reviews">
+
+        <h2>Customer Reviews</h2>
+
+        <p>See what our customers say about Car Market.</p>
+
+        <div class="review-container" id="reviewContainer">
+
+            <div class="review-card">
+
+                <h3>Rahul</h3>
+
+                <p>★★★★★</p>
+
+                <p>Great experience! I found my dream car easily.</p>
+
+                <p><strong>Review Date:</strong> 10 December 2026</p>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <h3>Priya</h3>
+
+                <p>★★★★☆</p>
+
+                <p>Good platform for buying pre-owned cars.</p>
+
+                <p><strong>Review Date:</strong> 12 December 2026</p>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <h3>Arjun</h3>
+
+                <p>★★★★★</p>
+
+                <p>Easy to use and excellent car listings.</p>
+
+                <p><strong>Review Date:</strong> 15 December 2026</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WRITE A REVIEW -->
+
+    <section class="review-form-section">
+
+        <div class="review-form-box">
+
+            <h2>Write Your Review</h2>
+
+            <p>Share your experience with us.</p>
+
+            <form onsubmit="submitReview(event)">
+
+                <label>Your Name</label>
+
+                <input type="text"
+                    id="reviewName"
+                    placeholder="Enter your name"
+                    required>
+
+
+                <label>Your Rating</label>
+
+                <select id="reviewRating" required>
+
+                    <option value="">Select Rating</option>
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★☆ - Very Good</option>
+                    <option value="3">★★★☆☆ - Good</option>
+                    <option value="2">★★☆☆☆ - Average</option>
+                    <option value="1">★☆☆☆☆ - Poor</option>
+
+                </select>
+
+
+                <label>Your Comment</label>
+
+                <textarea
+                    id="reviewComment"
+                    placeholder="Write your experience..."
+                    required></textarea>
+
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 Car Resale Marketplace. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <script src="../script.js"></script>
+
+
+    <!-- REVIEW DATE FUNCTION -->
+
+    <script>
+
+        // Get today's date
+
+        function getReviewDate() {
+
+            const today = new Date();
+
+            return today.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
