@@ -43,12 +43,12 @@
         <div class="transaction-box">
 
             <h2>Complete Your Purchase</h2>
+            <p id="transactionMessage"></p>
 
             <p>Enter your details to continue with your car purchase.</p>
 
 
-            <form id="transactionForm"
-                  onsubmit="completeTransaction(event)">
+            <form id="transactionForm">
 
                 <!-- BUYER INFORMATION -->
 
@@ -160,7 +160,7 @@
                     </p>
 
                     <p>
-                        Estimated Tax (5%):
+                        Estimated GST (18%):
                         <span id="summaryTax">₹1,75,000</span>
                     </p>
 
@@ -251,7 +251,7 @@
     </footer>
 
 
-    <script src="../script.js"></script>
+    <script src="../transactions.js"></script>
 
 </body>
 </html>

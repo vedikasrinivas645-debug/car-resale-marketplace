@@ -295,94 +295,66 @@ function registerUser(event) {
 // 7. SELL CAR FUNCTION
 // ==========================================
 
-function sellCar(event) {
 
+async function sellCar(event) {
     event.preventDefault();
 
-    const brandInput = document.getElementById("brand");
-    const modelInput = document.getElementById("model");
-    const yearInput = document.getElementById("year");
-    const fuelInput = document.getElementById("fuel");
-    const mileageInput = document.getElementById("mileage");
-    const colourInput = document.getElementById("colour");
-    const priceInput = document.getElementById("price");
-    const locationInput = document.getElementById("location");
-    const descriptionInput = document.getElementById("description");
+    const form = event.target;
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+    if (!loggedInUser || !loggedInUser.userId) {
+        alert("Please log in before selling your car.");
+        window.location.href = "login.html";
+        return;
+    }
+
     const imageInput = document.getElementById("carImage");
-
-    if (
-        !brandInput || !modelInput || !yearInput ||
-        !fuelInput || !mileageInput || !colourInput ||
-        !priceInput || !locationInput || !descriptionInput ||
-        !imageInput
-    ) {
-        alert("Some form fields are missing.");
-        return;
-    }
-
-    const brand = brandInput.value.trim();
-    const model = modelInput.value.trim();
-    const year = Number(yearInput.value);
-    const fuel = fuelInput.value;
-    const mileage = Number(mileageInput.value);
-    const colour = colourInput.value.trim();
-    const price = Number(priceInput.value);
-    const location = locationInput.value.trim();
-    const description = descriptionInput.value.trim();
-
-    if (!Number.isInteger(year) || year < 1900 || year > new Date().getFullYear()) {
-
-        alert("Please enter a valid manufacturing year.");
-        return;
-
-    }
-
-    if (!Number.isFinite(price) || price <= 0) {
-
-        alert("Please enter a valid car price.");
-        return;
-
-    }
-
-    if (!Number.isFinite(mileage) || mileage < 0) {
-
-        alert("Please enter valid mileage.");
-        return;
-
-    }
-
-    if (!imageInput.files || imageInput.files.length === 0) {
-
-        alert("Please upload a car image.");
-        return;
-
-    }
-
     const carImage = imageInput.files[0];
 
-    if (!carImage.type.startsWith("image/")) {
-
-        alert("Please select a valid image file.");
+    if (!carImage || !carImage.type.startsWith("image/")) {
+        alert("Please upload a valid car image.");
         return;
-
     }
 
-    alert(
-        "CAR LISTING SUBMITTED SUCCESSFULLY!\n\n" +
-        "Brand: " + brand +
-        "\nModel: " + model +
-        "\nYear: " + year +
-        "\nFuel Type: " + fuel +
-        "\nMileage: " + mileage.toLocaleString("en-IN") + " KM" +
-        "\nColour: " + colour +
-        "\nPrice: ₹" + price.toLocaleString("en-IN") +
-        "\nLocation: " + location +
-        "\nDescription: " + description +
-        "\nImage: " + carImage.name
-    );
+    const formData = new FormData();
 
-    event.target.reset();
+    formData.append("sellerId", loggedInUser.userId);
+    formData.append("brand", document.getElementById("brand").value.trim());
+    formData.append("model", document.getElementById("model").value.trim());
+    formData.append("year", document.getElementById("year").value);
+    formData.append("fuel", document.getElementById("fuel").value);
+    formData.append("mileage", document.getElementById("mileage").value);
+    formData.append("colour", document.getElementById("colour").value.trim());
+    formData.append("price", document.getElementById("price").value);
+    formData.append("location", document.getElementById("location").value.trim());
+    formData.append("description", document.getElementById("description").value.trim());
+    formData.append("carImage", carImage);
 
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("http://localhost:8081/api/listings", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(typeof result === "string" ? result : JSON.stringify(result));
+        }
+
+        alert("Car listing saved successfully in MySQL!");
+        form.reset();
+
+    } catch (error) {
+        alert("Error: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit Listing";
+    }
 }
 
 
@@ -676,3 +648,102 @@ function submitContact(event) {
 // ==========================================
 // END OF CAR RESALE MARKETPLACE JAVASCRIPT
 // ==========================================
+
+// ==========================================
+// 8. LOAD CARS FROM MYSQL DATABASE
+// ==========================================
+
+async function loadDatabaseCars() {
+    const container = document.getElementById("carContainer");
+    if (!container) return;
+
+    container.innerHTML = "<p>Loading available cars...</p>";
+
+    try {
+        const response = await fetch("http://localhost:8081/api/listings");
+
+        if (!response.ok) {
+            throw new Error("Unable to load cars from database.");
+        }
+
+        const cars = await response.json();
+        container.innerHTML = "";
+
+        if (cars.length === 0) {
+            container.innerHTML = "<p>No cars available currently.</p>";
+            return;
+        }
+
+        const brandFilter = document.getElementById("brandFilter");
+
+        cars.forEach(function(car) {
+            const card = document.createElement("div");
+            card.className = "car-card";
+
+            card.dataset.brand = car.make;
+            card.dataset.price = car.price;
+            card.dataset.year = car.year;
+
+            if (brandFilter && !Array.from(brandFilter.options).some(
+                option => option.value.toLowerCase() === car.make.toLowerCase()
+            )) {
+                const option = document.createElement("option");
+                option.value = car.make;
+                option.textContent = car.make;
+                brandFilter.appendChild(option);
+            }
+
+            if (car.imageUrl) {
+                const img = document.createElement("img");
+                img.src = car.imageUrl.startsWith("http")
+                    ? car.imageUrl
+                    : "http://localhost:8081" + car.imageUrl;
+                img.alt = car.make + " " + car.model;
+                card.appendChild(img);
+            }
+
+            const title = document.createElement("h3");
+            title.textContent = car.make + " " + car.model;
+            card.appendChild(title);
+
+            const details = [
+                "Year: " + car.year,
+                "Mileage: " + Number(car.mileage).toLocaleString("en-IN") + " km",
+                "Fuel: " + car.fuelType,
+                "Location: " + car.location,
+                "Colour: " + car.color
+            ];
+
+            details.forEach(function(detail) {
+                const p = document.createElement("p");
+                p.textContent = detail;
+                card.appendChild(p);
+            });
+
+            const price = document.createElement("h3");
+            price.className = "price";
+            price.textContent = "₹" + Number(car.price).toLocaleString("en-IN");
+            card.appendChild(price);
+
+            const link = document.createElement("a");
+            link.href = "car-details.html?id=" + car.listingId;
+            link.className = "details-btn";
+            link.textContent = "View Details";
+            card.appendChild(link);
+
+            container.appendChild(card);
+        });
+
+        filterCars();
+
+    } catch (error) {
+        container.innerHTML =
+            "<p>Unable to load cars. Please check that the backend is running.</p>";
+        console.error(error);
+    }
+}
+
+if (document.getElementById("carContainer")) {
+    loadDatabaseCars();
+}
+
