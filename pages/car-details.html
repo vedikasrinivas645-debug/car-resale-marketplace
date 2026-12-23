@@ -1,157 +1,143 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Car Details - Car Market</title>
-
     <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION BAR -->
-
     <nav class="navbar">
-
         <h2>CAR<span>MARKET</span></h2>
-
         <ul>
             <li><a href="../index.html">Home</a></li>
             <li><a href="buy-cars.html">Buy Cars</a></li>
             <li><a href="sell-car.html">Sell Cars</a></li>
             <li><a href="reviews.html">Reviews</a></li>
         </ul>
-
         <div class="nav-buttons">
             <a href="login.html" class="login-btn">Login</a>
             <a href="register.html" class="login-btn">Register</a>
         </div>
-
     </nav>
 
-
-    <!-- CAR DETAILS SECTION -->
-
     <section class="car-details-section">
-
         <h2>Car Information</h2>
-
-        <div class="car-details-container">
-
-            <!-- CAR IMAGE -->
-
-            <div class="car-details-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800"
-                    alt="Chevrolet Camaro">
-
-            </div>
-
-
-            <!-- CAR INFORMATION -->
-
-            <div class="car-details-info">
-
-                <h2>Chevrolet Camaro</h2>
-
-                <h3 class="price">₹35,00,000</h3>
-
-                <hr>
-
-                <p><strong>Brand:</strong> Chevrolet</p>
-
-                <p><strong>Model:</strong> Camaro</p>
-
-                <p><strong>Manufacturing Year:</strong> <span id="carYear">2022</span></p>
-
-                <p><strong>Car Age:</strong> <span id="carAge"></span></p>
-
-                <p><strong>Fuel Type:</strong> Petrol</p>
-
-                <p><strong>Mileage:</strong> 20,000 km</p>
-
-                <p><strong>Colour:</strong> Red</p>
-
-                <p><strong>Transmission:</strong> Automatic</p>
-
-                <p><strong>Location:</strong> Bengaluru</p>
-
-                <p><strong>Seller:</strong> Rahul</p>
-
-                <p><strong>Number of Views:</strong> <span id="carViews">125</span></p>
-
-                <p><strong>Listing Date:</strong> 10 December 2026</p>
-
-                <p><strong>Listing Status:</strong> Available</p>
-
-                <hr>
-
-                <!-- CAR DESCRIPTION -->
-
-                <h3>Car Description</h3>
-
-                <p>
-                    This Chevrolet Camaro is in good condition.
-                    It has been well maintained and offers excellent
-                    performance and comfortable driving.
-                </p>
-
-                <br>
-
-                <a href="transactions.html" class="details-btn">
-                    Buy This Car
-                </a>
-
-            </div>
-
+        <div class="car-details-container" id="carDetails">
+            <p>Loading car details...</p>
         </div>
-
     </section>
 
-
-    <!-- FOOTER -->
-
     <footer>
-
         <p>© 2026 Car Resale Marketplace. All Rights Reserved.</p>
-
     </footer>
 
-
-    <!-- JAVASCRIPT -->
-
     <script>
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+            });
+        }
 
-        // Calculate Car Age
+        async function loadCarDetails() {
+            const container = document.getElementById("carDetails");
+            const listingId = new URLSearchParams(window.location.search).get("id");
 
-        const manufacturingYear =
-            Number(document.getElementById("carYear").textContent);
+            if (!listingId || !/^\d+$/.test(listingId)) {
+                container.textContent = "Invalid car ID. Please select a car from Buy Cars.";
+                return;
+            }
 
-        const currentYear = new Date().getFullYear();
+            try {
+                const response = await fetch("http://localhost:8081/api/listings");
 
-        const carAge = currentYear - manufacturingYear;
+                if (!response.ok) {
+                    throw new Error("Unable to fetch car listings.");
+                }
 
-        document.getElementById("carAge").textContent =
-            carAge + (carAge === 1 ? " year" : " years");
+                const cars = await response.json();
 
+                const car = cars.find(item =>
+                    Number(item.listingId) === Number(listingId)
+                );
 
-        // Frontend Demo View Counter
+                if (!car) {
+                    container.textContent = "Car not found.";
+                    return;
+                }
 
-        const viewsElement = document.getElementById("carViews");
+                const image = car.imageUrl
+                    ? (car.imageUrl.startsWith("http")
+                        ? car.imageUrl
+                        : "http://localhost:8081" + car.imageUrl)
+                    : "https://placehold.co/800x500?text=No+Car+Image";
 
-        let views = Number(viewsElement.textContent);
+                const year = car.year || "Not available";
+                const age = Number.isNaN(Number(year))
+                    ? "Not available"
+                    : Math.max(0, new Date().getFullYear() - Number(year)) + " years";
 
-        views++;
+                container.innerHTML = `
+                    <div class="car-details-image">
+                        <img src="${escapeHTML(image)}" alt="${escapeHTML(car.make)} ${escapeHTML(car.model)}">
+                    </div>
 
-        viewsElement.textContent = views;
+                    <div class="car-details-info">
+                        <h2>${escapeHTML(car.make)} ${escapeHTML(car.model)}</h2>
 
+                        <h3 class="price">
+                            ${Number(car.price || 0).toLocaleString("en-IN", {
+                                style: "currency",
+                                currency: "INR",
+                                maximumFractionDigits: 0
+                            })}
+                        </h3>
+
+                        <hr>
+
+                        <p><strong>Brand:</strong> ${escapeHTML(car.make)}</p>
+                        <p><strong>Model:</strong> ${escapeHTML(car.model)}</p>
+                        <p><strong>Manufacturing Year:</strong> ${escapeHTML(year)}</p>
+                        <p><strong>Car Age:</strong> ${escapeHTML(age)}</p>
+                        <p><strong>Fuel Type:</strong> ${escapeHTML(car.fuelType)}</p>
+                        <p><strong>Mileage:</strong> ${escapeHTML(car.mileage)} km</p>
+                        <p><strong>Colour:</strong> ${escapeHTML(car.color)}</p>
+                        <p><strong>Location:</strong> ${escapeHTML(car.location)}</p>
+                        <p><strong>Number of Views:</strong> ${escapeHTML(car.views ?? 0)}</p>
+
+                        <hr>
+
+                        <h3>Car Description</h3>
+                        <p>${escapeHTML(car.description || "No description available.")}</p>
+
+                        <br>
+
+                        <a href="transactions.html?listingId=${encodeURIComponent(car.listingId)}" class="details-btn">
+                            Buy This Car
+                        </a>
+                    </div>
+                `;
+
+                container.querySelector("img").onerror = function () {
+                    this.src = "https://placehold.co/800x500?text=Image+Not+Available";
+                };
+
+            } catch (error) {
+                console.error(error);
+                container.textContent = "Unable to load car details. Check whether the backend is running.";
+            }
+        }
+
+        loadCarDetails();
     </script>
 
 </body>
-
 </html>
